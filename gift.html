@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A tank for you</title>
+<meta name="description" content="Someone grew you a terrarium in Glass Happiness.">
+<style>
+:root{color-scheme:dark}
+body{font:16px/1.6 ui-monospace,Menlo,Consolas,monospace;max-width:30rem;margin:0 auto;padding:3rem 1rem;background:#14100d;color:#d9cdb8;text-align:center}
+h1{color:#7fbf4d;font-size:2rem;line-height:1.2;margin:0 0 1rem}
+p{margin:0 0 1rem} em{color:#9a8c7a;font-style:normal;font-size:.9rem}
+a.btn{display:block;margin:1.5rem 0 1rem;padding:.9rem;border:2px solid #7fbf4d;background:#33472a;color:#eaf3dc;text-decoration:none;font-size:1.1rem}
+.hide{display:none}
+</style></head><body>
+<!-- The tank is everything after the # in this page's address: browsers never send that part to the server. -->
+<h1>Someone grew you a terrarium</h1>
+<p>It's a tank from Glass Happiness, a pixel terrarium where every grain, drop and leaf is simulated. Open it to put it on your shelf.</p>
+<div id="android" class="hide">
+  <a class="btn" id="open" href="#">Open in Glass Happiness</a>
+  <p><em>No app yet? The button takes you to Google Play. Once it's installed, come back here and tap it again.</em></p>
+</div>
+<div id="iphone" class="hide"><p><em>Glass Happiness is on Android for now; it's coming to iPhone. Keep this link: it will open your tank there.</em></p></div>
+<div id="other" class="hide"><p><em>Open this link on your Android phone.</em></p></div>
+<div id="broken" class="hide"><p><em>This link looks cut short: ask for it again, and copy all of it.</em></p></div>
+<script>
+(function () {
+  var t = location.hash.slice(1), ua = navigator.userAgent;
+  var play = 'https://play.google.com/store/apps/details?id=com.tidewire.glasshappiness';
+  if (!/^[A-Za-z0-9_-]{40,}$/.test(t)) { document.getElementById('broken').className = ''; return; }
+  if (/Android/i.test(ua)) {
+    var link = 'intent://gift?t=' + t + '#Intent;scheme=glasshappiness;package=com.tidewire.glasshappiness;S.browser_fallback_url=' + encodeURIComponent(play) + ';end';
+    document.getElementById('open').href = link;
+    document.getElementById('android').className = '';
+  } else if (/iPhone|iPad|iPod/i.test(ua)) {
+    document.getElementById('iphone').className = '';
+  } else {
+    document.getElementById('other').className = '';
+  }
+})();
+</script>
+</body></html>
